@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body>
+    
+    <h1>Login</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {% if form.errors %}
+            <p>Invalid username or password.</p>
+        {% endif %}
+
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+
+    <p>You don't have an Account?
+        <a href="{% url 'signup' %}">signup</a>
+    </p>
+
+</body>
+</html>

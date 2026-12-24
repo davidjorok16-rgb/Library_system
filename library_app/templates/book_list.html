@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block content %}
+   <header class="top-header page-header">
+
+        <h2>Books</h2>
+
+        <a href="{% url 'add_book' %}" class="primary-btn header-btn">
+            + Add New Book
+        </a>
+
+    </header>
+
+
+    <div class="content-area">
+
+        <div class="section-heading">
+
+            <div>
+                <h3>Book Collection</h3>
+
+                {% if search_query %}
+                    <p>
+                        {{ result_count }} result(s) found for
+                        "{{ search_query }}"
+                    </p>
+                {% else %}
+                    <p>
+                        Manage all the books in your library.
+                        {{ total_books }} books available in your collection.
+                    </p>
+                {% endif %}
+
+            </div>
+
+            {% if search_query %}
+                <a href="{% url 'book_list' %}" class="view-all">
+                    Clear Search ✕
+                </a>
+            {% endif %}
+
+        </div>
+
+
+        <div class="table-container">
+
+            <div class="table-header book-list-header">
+
+                <span>Book Title</span>
+                <span>Author</span>
+                <span>Year</span>
+                <span>ISBN</span>
+                <span>Status</span>
+                <span>Action</span>
+
+            </div>
+
+
+            {% for book in books %}
+
+            <div class="table-row book-list-row">
+
+                <span class="book-title">
+                    {{ book.Title }}
+                </span>
+
+                <span>{{ book.Author }}</span>
+
+                <span>{{ book.Publication_year }}</span>
+
+                <span>{{ book.ISBN }}</span>
+
+                <span>
+                    {% if book.Availability_Status == "Available" %}
+                        <span class="status healthy">
+                            Available
+                        </span>
+                    {% else %}
+                        <span class="status borrowed">
+                            {{ book.Availability_Status }}
+                        </span>
+                    {% endif %}
+                </span>
+
+                <span>
+                    <a href="{% url 'remove_book' book.pk %}"
+                    class="delete-link">
+                        Remove
+                    </a>
+                </span>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-state">
+
+                {% if search_query %}
+                    No books found matching "{{ search_query }}".
+                    <br><br>
+                    Try searching with another title, author or ISBN.
+                {% else %}
+                    Your book collection is currently empty.
+                    <br><br>
+                    <a href="{% url 'add_book' %}">
+                        Add your first book
+                    </a>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+{% endblock %}

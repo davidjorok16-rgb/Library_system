@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-logo">LB</div>
+                <span>MY LIBRARY</span>
+                <span class="dropdown">⌄</span>
+            </div>
+
+            
+            <form class="search-box" method="GET" action="{% url 'book_list' %}">
+
+                <span>⌕</span>
+
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Search books..."
+                    value="{{ request.GET.q|default:'' }}"
+                >
+
+                <button type="submit" aria-label="Search">
+                    Search
+                </button>
+
+            </form>
+
+
+            <nav class="sidebar-nav">
+
+                <div class="nav-heading">Overview</div>
+
+                <a href="{% url 'home' %}" class="nav-link active">
+                    <span>▦</span> Homepage
+                </a>
+
+                <a href="{% url 'book_list' %}" class="nav-link">
+                    <span>▤</span> Books
+                    <span class="nav-count">{{ total_books }}</span>
+                </a>
+
+                <a href="" class="nav-link">
+                    <span>ϟ</span> Borrowings
+                </a>
+
+                <div class="nav-heading">Management</div>
+
+                <a href="" class="nav-link">
+                    <span>♙</span> Members
+                </a>
+
+                <a href="" class="nav-link">
+                    <span>▥</span> Book Collection
+                </a>
+
+                <a href="" class="nav-link">
+                    <span>⇄</span> Returns
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>▧</span> Reports
+                </a>
+
+                <div class="nav-heading">Administration</div>
+
+                <a href="#" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>⚙</span> Log Out
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="profile-avatar">AD</div>
+                <div class="profile-info">
+                    <strong>Administrator</strong>
+                    <small>Library Manager</small>
+                </div>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+
+
+   
+    
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+    <header class="top-header">
+        <h2>Remove Book</h2>
+    </header>
+
+    <div class="content-area">
+
+        <div class="form-card">
+
+            <h2>Confirm Book Removal</h2>
+
+            <p style="margin: 20px 0;">
+                Are you sure you want to remove
+                <strong>{{ book.Title }}</strong>
+                from your library?
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-actions">
+
+                    <a href="{% url 'book_list' %}" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="delete-btn">
+                        Remove Book
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+{% endblock %}

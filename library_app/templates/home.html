@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block content %}
+    <header class="top-header">
+        <h2>Dashboard</h2>
+    </header>
+
+    <div class="content-area">
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+
+            <div>
+                <p>Welcome to My Library!</p>
+
+                <h1>Your Library Management Dashboard</h1>
+
+                <span>
+                    Manage your books, keep track of your collection
+                    and organize your library.
+                </span>
+            </div>
+
+            <div class="welcome-symbol">LB</div>
+
+        </section>
+
+
+        <!-- ACTION CARDS -->
+        <section class="action-cards">
+
+            <div class="action-card">
+
+                <div class="card-icon">＋</div>
+
+                <div class="card-description">
+                    <h3>Add a New Book</h3>
+                    <p>Add a new book to your library collection.</p>
+                </div>
+
+                <a href="{% url 'add_book' %}" class="primary-btn">
+                    + Add New Book
+                </a>
+
+            </div>
+
+
+            <div class="action-card">
+
+                <div class="card-icon">▤</div>
+
+                <div class="card-description">
+                    <h3>My Book Collection</h3>
+                    <p>You currently have {{ total_books }} books in your library.</p>
+                </div>
+
+                <a href="{% url 'book_list' %}" class="secondary-btn">
+                    View Books
+                </a>
+
+            </div>
+
+
+            <div class="action-card">
+
+                <div class="card-icon">⚙</div>
+
+                <div class="card-description">
+                    <h3>Manage Your Library</h3>
+                    <p>View and organize your existing book collection.</p>
+                </div>
+
+                <a href="{% url 'book_list' %}" class="secondary-btn">
+                    Manage Books
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT BOOKS -->
+        <section class="recent-section">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Recently Added Books</h3>
+                    <p>Here are the latest books in your collection.</p>
+                </div>
+
+                <a href="{% url 'book_list' %}" class="view-all">
+                    View All
+                </a>
+            </div>
+
+
+            <div class="table-container">
+
+                <div class="table-header">
+
+                    <span>Book Title</span>
+                    <span>Author</span>
+                    <span>Publication Year</span>
+                    <span>Status</span>
+
+                </div>
+
+
+                {% for book in books|slice:":5" %}
+
+                <div class="table-row">
+
+                    <span class="book-title">
+                        {{ book.Title }}
+                    </span>
+
+                    <span>{{ book.Author }}</span>
+
+                    <span>{{ book.Publication_year }}</span>
+
+                    <span>
+                        {% if book.Availability_Status == "Available" %}
+                            <span class="status healthy">
+                                Available
+                            </span>
+                        {% else %}
+                            <span class="status borrowed">
+                                {{ book.Availability_Status }}
+                            </span>
+                        {% endif %}
+                    </span>
+
+                </div>
+
+                {% empty %}
+
+                <div class="empty-state">
+                    No books have been added yet.
+                    <a href="{% url 'add_book' %}">Add your first book</a>.
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </div>
+{% endblock %}
